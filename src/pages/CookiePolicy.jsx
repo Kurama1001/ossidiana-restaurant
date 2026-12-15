@@ -80,7 +80,7 @@ export default function CookiePolicy() {
                 </tr>
                 <tr className="border-t border-[#C69C6D]/10">
                   <td className="px-3 py-2">Memoria locale (tecnico)</td>
-                  <td className="px-3 py-2">Ricordare le preferenze dell'utente, come l'ordine dei moduli nelle schermate di gestione.</td>
+                  <td className="px-3 py-2">Ricordare le preferenze dell'utente e la scelta espressa sui cookie, così da non ripresentare il banner a ogni visita.</td>
                   <td className="px-3 py-2">Fino alla cancellazione manuale</td>
                 </tr>
                 <tr className="border-t border-[#C69C6D]/10">
@@ -119,6 +119,11 @@ export default function CookiePolicy() {
           <p>
             È inoltre possibile navigare in modalità anonima o eliminare i cookie già memorizzati tramite la cronologia
             del browser.
+          </p>
+          <p>
+            La scelta espressa nel banner mostrato alla prima visita viene memorizzata sul dispositivo e può essere
+            modificata in qualsiasi momento cliccando su <strong className="text-[#E5E5E5]">“Preferenze cookie”</strong> in
+            fondo a ogni pagina del sito.
           </p>
         </Sezione>
 

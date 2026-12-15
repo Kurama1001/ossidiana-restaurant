@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Globe, Instagram, Facebook, MessageCircle } from 'lucide-react';
 import OrariList from '@/components/layout/OrariList';
+import { openCookieConsent } from '@/lib/cookieConsent';
 
 export default function Footer() {
   return (
@@ -59,8 +60,9 @@ export default function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-3 mt-5 pt-4 border-t border-[#C69C6D]/10">
           <p className="text-[#E5E5E5]/40 text-xs font-body text-center md:text-left">© {new Date().getFullYear()} Ossidiana di Riccardo Beltramme e Jo Winder snc — Tutti i diritti riservati.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Link to="/cookie-policy" className="text-[#E5E5E5]/30 text-xs font-body hover:text-[#C69C6D] transition-colors">Cookie Policy</Link>
+            <button onClick={openCookieConsent} className="text-[#E5E5E5]/30 text-xs font-body hover:text-[#C69C6D] transition-colors">Preferenze cookie</button>
             <Link to="/login" className="text-[#E5E5E5]/30 text-xs font-body hover:text-[#C69C6D] transition-colors">Area Admin</Link>
           </div>
         </div>
