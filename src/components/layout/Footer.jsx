@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Instagram, Facebook, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe, Instagram, Facebook, MessageCircle } from 'lucide-react';
 import OrariList from '@/components/layout/OrariList';
 
 export default function Footer() {
@@ -28,7 +28,8 @@ export default function Footer() {
         <div>
           <h3 className="font-display text-lg text-[#C69C6D] tracking-widest mb-5">Contatti</h3>
           <div className="space-y-3 text-sm font-body text-[#E5E5E5]/70">
-            <div className="flex items-start gap-2"><MapPin size={14} className="text-[#C69C6D] mt-1 shrink-0" /><span>Viale Aldo Moro 132, 00010 Gallicano nel Lazio RM</span></div>
+            <div className="flex items-start gap-2"><MapPin size={14} className="text-[#C69C6D] mt-1 shrink-0" /><span>Via Aldo Moro 132, 00010 Gallicano nel Lazio (RM)</span></div>
+            <a href="mailto:amministrazione@ossidianarestaurant.com" className="flex items-center gap-2 hover:text-[#C69C6D] transition-colors"><Mail size={14} className="text-[#C69C6D] shrink-0" /><span>amministrazione@ossidianarestaurant.com</span></a>
             <a href="tel:+390669340014" className="flex items-center gap-2 hover:text-[#C69C6D] transition-colors"><Phone size={14} className="text-[#C69C6D]" /><span>+39 0669340014</span></a>
             <a href="https://wa.me/393519612605" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#C69C6D] transition-colors"><MessageCircle size={14} className="text-[#C69C6D]" /><span>WhatsApp: +39 351 961 2605</span></a>
           </div>
@@ -39,9 +40,30 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-5 pt-6 border-t border-[#C69C6D]/10 flex flex-col md:flex-row justify-between items-center gap-3">
-        <p className="text-[#E5E5E5]/40 text-xs font-body">© 2026 Ossidiana Restaurant. Tutti i diritti riservati.</p>
-        <Link to="/login" className="text-[#E5E5E5]/30 text-xs font-body hover:text-[#C69C6D] transition-colors">Area Admin</Link>
+      {/* Dati aziendali */}
+      <div className="max-w-7xl mx-auto px-5 pt-6 border-t border-[#C69C6D]/10">
+        <div className="font-body text-[11px] text-[#E5E5E5]/40 leading-relaxed space-y-1">
+          <p className="text-[#E5E5E5]/60">Ossidiana di Riccardo Beltramme e Jo Winder snc</p>
+          <p>Sede legale: Via Aldo Moro 132 — 00010 Gallicano nel Lazio (RM)</p>
+          <p>CF/PI 18469671004</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <a href="mailto:amministrazione@ossidianarestaurant.com" className="inline-flex items-center gap-1.5 hover:text-[#C69C6D] transition-colors">
+              <Mail size={11} className="text-[#C69C6D]/70" /> amministrazione@ossidianarestaurant.com
+            </a>
+            <span className="text-[#E5E5E5]/15">·</span>
+            <a href="https://ossidianarestaurant.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[#C69C6D] transition-colors">
+              <Globe size={11} className="text-[#C69C6D]/70" /> www.ossidianarestaurant.com
+            </a>
+          </p>
+        </div>
+
+        <div className="flex flex-col md:flex-row justify-between items-center gap-3 mt-5 pt-4 border-t border-[#C69C6D]/10">
+          <p className="text-[#E5E5E5]/40 text-xs font-body text-center md:text-left">© {new Date().getFullYear()} Ossidiana di Riccardo Beltramme e Jo Winder snc — Tutti i diritti riservati.</p>
+          <div className="flex items-center gap-4">
+            <Link to="/cookie-policy" className="text-[#E5E5E5]/30 text-xs font-body hover:text-[#C69C6D] transition-colors">Cookie Policy</Link>
+            <Link to="/login" className="text-[#E5E5E5]/30 text-xs font-body hover:text-[#C69C6D] transition-colors">Area Admin</Link>
+          </div>
+        </div>
       </div>
     </footer>);
 

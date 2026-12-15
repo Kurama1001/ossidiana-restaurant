@@ -16,6 +16,7 @@ import Home from '@/pages/Home';
 import Menu from '@/pages/Menu';
 import Prenotazioni from '@/pages/Prenotazioni';
 import Ordini from '@/pages/Ordini';
+import CookiePolicy from '@/pages/CookiePolicy';
 import Admin from '@/pages/Admin';
 import Profilo from '@/pages/Profilo';
 import Sala from '@/pages/Sala';
@@ -61,6 +62,7 @@ const AuthenticatedApp = () => {
         <Route path="/menu" element={<Menu />} />
         <Route path="/prenotazioni" element={<Prenotazioni />} />
         <Route path="/ordini" element={<Ordini />} />
+        <Route path="/cookie-policy" element={<CookiePolicy />} />
         <Route path="/profilo" element={<Profilo />} />
 
         {/* Solo admin */}
