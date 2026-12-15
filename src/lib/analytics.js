@@ -1,16 +1,15 @@
-// Eventi inviati a Google Tag Manager (contenitore GTM-WDSRGQHP, caricato in index.html).
-// I tag GA4 / Google Ads si configurano dentro Tag Manager: qui spingiamo solo gli eventi nel dataLayer.
+// Eventi Google Analytics 4 (Google tag G-GJGB1TBELC, caricato in index.html).
+// Le chiamate passano da gtag: restano in coda nel dataLayer finché la libreria non è pronta.
 
-function push(payload) {
+function gtag() {
   if (typeof window === 'undefined') return;
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(payload);
+  window.dataLayer.push(arguments);
 }
 
 /** Visualizzazione pagina per la navigazione interna dell'app (SPA). */
 export function trackPageView(path, title) {
-  push({
-    event: 'page_view',
+  gtag('event', 'page_view', {
     page_path: path,
     page_title: title || document.title,
     page_location: window.location.href,
@@ -19,5 +18,5 @@ export function trackPageView(path, title) {
 
 /** Evento personalizzato (es. prenotazione inviata, clic su "Prenota ora"). */
 export function trackEvent(name, params = {}) {
-  push({ event: name, ...params });
+  gtag('event', name, params);
 }
