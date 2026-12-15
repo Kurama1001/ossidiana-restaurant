@@ -33,9 +33,19 @@ export default function Home() {
     <div className="bg-[#0A0A0B]">
       {/* Hero */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80')" }}
+        <img
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=60"
+          srcSet="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=640&q=55 640w,
+                  https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1024&q=60 1024w,
+                  https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=65 1600w,
+                  https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=70 2000w"
+          sizes="100vw"
+          alt="Sala del ristorante Ossidiana"
+          width="2000"
+          height="1333"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0B]/70 via-[#0A0A0B]/50 to-[#0A0A0B]" />
         <div className="relative z-10 text-center px-5 max-w-3xl mx-auto">

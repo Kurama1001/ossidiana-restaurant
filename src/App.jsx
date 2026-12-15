@@ -14,33 +14,33 @@ import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
 import Home from '@/pages/Home';
-import Menu from '@/pages/Menu';
-import Prenotazioni from '@/pages/Prenotazioni';
-import Ordini from '@/pages/Ordini';
-import CookiePolicy from '@/pages/CookiePolicy';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
-import Admin from '@/pages/Admin';
-import Profilo from '@/pages/Profilo';
-import Sala from '@/pages/Sala';
-import Comanda from '@/pages/Comanda';
-import Cucina from '@/pages/Cucina';
-import Bar from '@/pages/Bar';
-import Cassa from '@/pages/Cassa';
-import StoricoComande from '@/pages/StoricoComande';
+import { Suspense, lazy } from 'react';
+
+// Caricamento su richiesta: la home resta immediata, il resto arriva solo quando serve
+const Menu = lazy(() => import('@/pages/Menu'));
+const Prenotazioni = lazy(() => import('@/pages/Prenotazioni'));
+const Ordini = lazy(() => import('@/pages/Ordini'));
+const CookiePolicy = lazy(() => import('@/pages/CookiePolicy'));
+const Admin = lazy(() => import('@/pages/Admin'));
+const Profilo = lazy(() => import('@/pages/Profilo'));
+const Sala = lazy(() => import('@/pages/Sala'));
+const Comanda = lazy(() => import('@/pages/Comanda'));
+const Cucina = lazy(() => import('@/pages/Cucina'));
+const Bar = lazy(() => import('@/pages/Bar'));
+const Cassa = lazy(() => import('@/pages/Cassa'));
+const StoricoComande = lazy(() => import('@/pages/StoricoComande'));
+
+const PageFallback = () => (
+  <div className="min-h-screen bg-[#0A0A0B] flex items-center justify-center">
+    <div className="w-8 h-8 border-2 border-[#C69C6D]/30 border-t-[#C69C6D] rounded-full animate-spin"></div>
+  </div>
+);
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
-
-  if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center bg-[#0A0A0B]">
-        <div className="flex flex-col items-center gap-4">
-          <div className="font-display text-2xl text-white tracking-widest" style={{ fontFamily: 'serif' }}>OSSIDIANA</div>
-          <div className="w-8 h-8 border-2 border-[#C69C6D]/30 border-t-[#C69C6D] rounded-full animate-spin"></div>
-        </div>
-      </div>
-    );
-  }
+  // Le pagine pubbliche vengono mostrate subito: l'attesa dell'autenticazione
+  // è gestita dai singoli percorsi protetti, senza bloccare il primo render.
+  const { authError, navigateToLogin } = useAuth();
 
   if (authError) {
     if (authError.type === 'user_not_registered') {
@@ -53,6 +53,7 @@ const AuthenticatedApp = () => {
   }
 
   return (
+    <Suspense fallback={<PageFallback />}>
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
@@ -92,6 +93,7 @@ const AuthenticatedApp = () => {
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
+    </Suspense>
   );
 };
 

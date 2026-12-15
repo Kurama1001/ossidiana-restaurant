@@ -47,7 +47,10 @@ function Carousel({ items, onOpen }) {
       <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${current * 100}%)` }}>
         {items.map((item, i) => (
           <div key={item.id} className="w-full h-72 shrink-0 cursor-pointer overflow-hidden">
-            <GalleryMedia item={item} className="cursor-pointer" onClick={() => onOpen(item)} />
+            {/* Carica solo la slide corrente e le adiacenti per non scaricare tutta la galleria */}
+            {Math.abs(i - current) <= 1 || Math.abs(i - current) >= items.length - 1 ? (
+              <GalleryMedia item={item} className="cursor-pointer" onClick={() => onOpen(item)} />
+            ) : null}
           </div>
         ))}
       </div>
