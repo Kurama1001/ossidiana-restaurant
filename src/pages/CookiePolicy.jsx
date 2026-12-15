@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Cookie, Mail, ArrowLeft } from 'lucide-react';
+import { Cookie, Mail, ArrowLeft, SlidersHorizontal } from 'lucide-react';
+import { openCookieConsent } from '@/lib/cookieConsent';
 
 const TITOLARE = {
   ragione: 'Ossidiana di Riccardo Beltramme e Jo Winder snc',
@@ -128,6 +129,10 @@ export default function CookiePolicy() {
             attuale il sito non installa cookie analitici né di marketing: qualora venissero introdotti, saranno attivati
             solo previo consenso.
           </p>
+          <button onClick={openCookieConsent}
+            className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#C69C6D]/40 text-[#C69C6D] font-body text-xs uppercase tracking-widest hover:bg-[#C69C6D]/10 transition-colors min-h-[44px]">
+            <SlidersHorizontal size={14} /> Gestisci preferenze cookie
+          </button>
         </Sezione>
 
         <Sezione titolo="6. Conseguenze della disattivazione">
