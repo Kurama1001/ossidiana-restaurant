@@ -60,9 +60,10 @@ export default function CookiePolicy() {
 
         <Sezione titolo="3. Cookie utilizzati su questo sito">
           <p>
-            Questo sito utilizza esclusivamente <strong className="text-[#E5E5E5]">cookie tecnici e strumenti di
-            memorizzazione locale necessari al funzionamento del servizio</strong>. Non sono utilizzati cookie di
-            profilazione, cookie pubblicitari né strumenti di analisi statistica di terze parti.
+            Questo sito utilizza <strong className="text-[#E5E5E5]">cookie tecnici e strumenti di memorizzazione
+            locale necessari al funzionamento del servizio</strong> e, solo previo consenso dell'utente, cookie
+            analitici di Google Analytics (Google Ireland Limited) per misurare in forma aggregata le visite e le
+            pagine più consultate. Non sono utilizzati cookie di profilazione o pubblicitari.
           </p>
           <div className="overflow-x-auto mt-4">
             <table className="w-full text-left text-sm border border-[#C69C6D]/15">
@@ -83,6 +84,11 @@ export default function CookiePolicy() {
                   <td className="px-3 py-2">Memoria locale (tecnico)</td>
                   <td className="px-3 py-2">Ricordare le preferenze dell'utente e la scelta espressa sui cookie, così da non ripresentare il banner a ogni visita.</td>
                   <td className="px-3 py-2">Fino alla cancellazione manuale</td>
+                </tr>
+                <tr className="border-t border-[#C69C6D]/10">
+                  <td className="px-3 py-2">Cookie analitici (Google Analytics, opzionali)</td>
+                  <td className="px-3 py-2">Misurare in forma aggregata il numero di visite, le pagine consultate e le prenotazioni inviate, per migliorare il sito. Installati solo dopo il consenso.</td>
+                  <td className="px-3 py-2">Fino a 24 mesi</td>
                 </tr>
                 <tr className="border-t border-[#C69C6D]/10">
                   <td className="px-3 py-2">Cookie di profilazione e marketing</td>
@@ -125,9 +131,9 @@ export default function CookiePolicy() {
             Il banner mostrato alla prima visita permette di accettare tutti i cookie, rifiutarli tutti oppure scegliere
             singolarmente le categorie (tecnici, analitici, di marketing). La scelta viene memorizzata sul dispositivo e
             può essere modificata in qualsiasi momento cliccando su{' '}
-            <strong className="text-[#E5E5E5]">“Preferenze cookie”</strong> in fondo a ogni pagina del sito. Allo stato
-            attuale il sito non installa cookie analitici né di marketing: qualora venissero introdotti, saranno attivati
-            solo previo consenso.
+            <strong className="text-[#E5E5E5]">“Preferenze cookie”</strong> in fondo a ogni pagina del sito. I cookie
+            analitici di Google Analytics restano disattivati finché non li accetti; i cookie di marketing non sono
+            utilizzati.
           </p>
           <button onClick={openCookieConsent}
             className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#C69C6D]/40 text-[#C69C6D] font-body text-xs uppercase tracking-widest hover:bg-[#C69C6D]/10 transition-colors min-h-[44px]">

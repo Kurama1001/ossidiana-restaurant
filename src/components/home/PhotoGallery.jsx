@@ -7,6 +7,7 @@ const focalClass = { top: 'object-top', center: 'object-center', bottom: 'object
 
 function GalleryMedia({ item, className, onClick }) {
   const focal = focalClass[item.focalPoint || 'center'];
+  const alt = item.caption ? `${item.caption}, Ossidiana Restaurant` : 'Ossidiana Restaurant, Galleria';
   if (item.type === 'video') {
     return (
       <div className={`relative ${className}`} onClick={onClick}>
@@ -18,7 +19,7 @@ function GalleryMedia({ item, className, onClick }) {
     );
   }
   return (
-    <CompressedImage src={item.url} alt={item.caption || ''} maxDim={1280}
+    <CompressedImage src={item.url} alt={alt} maxDim={1280}
       className={`w-full h-full object-cover ${focal} ${className}`}
       onClick={onClick}
     />
@@ -148,7 +149,7 @@ export default function PhotoGallery() {
           {lightbox.type === 'video' ? (
             <video src={lightbox.url} controls autoPlay className="max-w-full max-h-[85vh]" onClick={e => e.stopPropagation()} />
           ) : (
-            <img src={lightbox.url} alt={lightbox.caption || ''} className="max-w-full max-h-[85vh] object-contain" onClick={e => e.stopPropagation()} />
+            <img src={lightbox.url} alt={lightbox.caption || 'Ossidiana Restaurant, Galleria'} className="max-w-full max-h-[85vh] object-contain" onClick={e => e.stopPropagation()} />
           )}
           {/* Counter */}
           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/50 text-sm font-body">

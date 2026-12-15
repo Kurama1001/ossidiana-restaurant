@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import MenuItemCard from '@/components/menu/MenuItemCard';
 import WineSection from '@/components/menu/WineSection';
+import { BronzeButton } from '@/components/ui/BronzeButton';
+import { trackEvent } from '@/lib/analytics';
 
 const CATEGORY_ORDER = ['antipasti', 'primi', 'romanissimi', 'secondi', 'contorni', 'dolci', 'acqua', 'bevande', 'birra', 'cocktail', 'caffe_amari'];
 const CATEGORY_LABELS = {
@@ -59,6 +61,11 @@ export default function Menu() {
           <p className="font-body text-[#E5E5E5]/50 text-sm max-w-lg mx-auto">
             Ingredienti selezionati, ricette contemporanee, tradizione romana.
           </p>
+          <div className="mt-8 flex justify-center">
+            <BronzeButton to="/prenotazioni" variant="solid" onClick={() => trackEvent('click_prenota_menu')}>
+              Prenota ora
+            </BronzeButton>
+          </div>
         </div>
       </section>
 

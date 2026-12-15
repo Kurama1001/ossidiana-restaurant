@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { BronzeButton } from '@/components/ui/BronzeButton';
 import { Check } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 const TIMES = ['12:30', '13:00', '13:30', '14:00', '14:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
 
@@ -25,6 +26,7 @@ export default function Prenotazioni() {
       notificata_admin: false,
       confermata_da_admin: false
     });
+    trackEvent('prenotazione_inviata', { guests: parseInt(form.guests), orario: form.res_time });
     setSubmitting(false);
     setSuccess(true);
   };

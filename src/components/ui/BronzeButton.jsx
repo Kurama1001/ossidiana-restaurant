@@ -8,6 +8,6 @@ export function BronzeButton({ to, onClick, children, variant = 'solid', classNa
 
   const cls = `${base} ${variant === 'solid' ? solid : variant === 'outline' ? outline : ghost} ${className}`;
 
-  if (to) return <Link to={to} className={cls}>{children}</Link>;
+  if (to) return <Link to={to} onClick={onClick} className={cls}>{children}</Link>;
   return <button type={type} onClick={onClick} className={cls} disabled={disabled}>{children}</button>;
 }

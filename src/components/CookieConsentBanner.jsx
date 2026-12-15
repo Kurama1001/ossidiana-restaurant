@@ -14,7 +14,7 @@ const CATEGORIES = [
   {
     key: 'analytics',
     label: 'Cookie analitici',
-    desc: 'Statistiche sulle visite e sulle pagine più lette, in forma aggregata. Al momento non ne installiamo: la tua scelta resta memorizzata.',
+    desc: 'Statistiche aggregate sulle visite e sulle pagine più consultate, tramite Google Analytics. Vengono attivati solo se li accetti.',
     locked: false,
   },
   {
