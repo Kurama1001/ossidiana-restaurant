@@ -1,52 +1,23 @@
-// Google Analytics 4 (gtag.js) con Google Consent Mode v2.
-// Inserire qui l'ID misurazione (es. "G-XXXXXXXXXX") da analytics.google.com → Amministrazione → Flussi di dati.
-export const GA_MEASUREMENT_ID = '';
+// Eventi inviati a Google Tag Manager (contenitore GTM-WDSRGQHP, caricato in index.html).
+// I tag GA4 / Google Ads si configurano dentro Tag Manager: qui spingiamo solo gli eventi nel dataLayer.
 
-let initialized = false;
-
-function ensureGtag() {
+function push(payload) {
+  if (typeof window === 'undefined') return;
   window.dataLayer = window.dataLayer || [];
-  if (!window.gtag) {
-    window.gtag = function () { window.dataLayer.push(arguments); };
-  }
-  return window.gtag;
+  window.dataLayer.push(payload);
 }
 
-/** Carica gtag.js una sola volta, con consenso di default negato finché il visitatore non sceglie. */
-export function initAnalytics() {
-  if (initialized || !GA_MEASUREMENT_ID || typeof window === 'undefined') return;
-  initialized = true;
-
-  const gtag = ensureGtag();
-  gtag('consent', 'default', {
-    analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-  });
-  gtag('js', new Date());
-  gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
-
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  document.head.appendChild(script);
-}
-
-/** Visualizzazione pagina (necessaria perché l'app è una SPA). */
+/** Visualizzazione pagina per la navigazione interna dell'app (SPA). */
 export function trackPageView(path, title) {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined') return;
-  const gtag = ensureGtag();
-  gtag('event', 'page_view', {
+  push({
+    event: 'page_view',
     page_path: path,
     page_title: title || document.title,
     page_location: window.location.href,
   });
 }
 
-/** Evento personalizzato (es. prenotazione inviata). */
+/** Evento personalizzato (es. prenotazione inviata, clic su "Prenota ora"). */
 export function trackEvent(name, params = {}) {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined') return;
-  const gtag = ensureGtag();
-  gtag('event', name, params);
+  push({ event: name, ...params });
 }
