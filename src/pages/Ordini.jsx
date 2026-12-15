@@ -149,11 +149,11 @@ export default function Ordini() {
 
       {/* Checkout modal */}
       {showCheckout && (
-        <div className="fixed inset-0 bg-[#0A0A0B]/95 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-[#0A0A0B]/95 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Completa l'ordine da asporto">
           <div className="bg-[#161618] border border-[#C69C6D]/20 rounded-sm w-full max-w-md p-6">
             <div className="flex justify-between items-center mb-6">
               <h3 className="font-display text-2xl text-white">Completa l'Ordine</h3>
-              <button onClick={() => setShowCheckout(false)} className="text-[#E5E5E5]/40 hover:text-white"><X size={20} /></button>
+              <button onClick={() => setShowCheckout(false)} aria-label="Chiudi" className="text-[#E5E5E5]/65 hover:text-white p-1"><X size={20} /></button>
             </div>
             <div className="space-y-4">
               {[
@@ -161,32 +161,37 @@ export default function Ordini() {
                 { key: 'phone', label: 'Telefono *', type: 'tel', placeholder: '+39 333 123 4567' },
               ].map(f => (
                 <div key={f.key}>
-                  <label className="block text-xs text-[#E5E5E5]/50 font-body tracking-widest uppercase mb-2">{f.label}</label>
+                  <label htmlFor={`checkout-${f.key}`} className="block text-xs text-[#E5E5E5]/70 font-body tracking-widest uppercase mb-2">{f.label}</label>
                   <input
+                    id={`checkout-${f.key}`}
+                    name={f.key}
                     type={f.type}
                     placeholder={f.placeholder}
                     value={checkoutForm[f.key]}
                     onChange={e => setCheckoutForm(p => ({ ...p, [f.key]: e.target.value }))}
-                    className="w-full bg-[#0A0A0B] border border-[#E5E5E5]/20 text-[#E5E5E5] px-4 py-3 rounded-sm focus:border-[#C69C6D] outline-none transition font-body text-sm placeholder:text-[#E5E5E5]/25"
+                    className="w-full bg-[#0A0A0B] border border-[#E5E5E5]/20 text-[#E5E5E5] px-4 py-3 rounded-sm focus:border-[#C69C6D] outline-none transition font-body text-sm placeholder:text-[#E5E5E5]/45"
                   />
                 </div>
               ))}
               <div>
-                <label className="block text-xs text-[#E5E5E5]/50 font-body tracking-widest uppercase mb-2">Orario di Ritiro *</label>
-                <div className="grid grid-cols-4 gap-2">
+                <span id="checkout-orario-label" className="block text-xs text-[#E5E5E5]/70 font-body tracking-widest uppercase mb-2">Orario di Ritiro *</span>
+                <div className="grid grid-cols-4 gap-2" role="group" aria-labelledby="checkout-orario-label">
                   {TIMES.map(t => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setCheckoutForm(p => ({ ...p, pickup_time: t }))}
+                      aria-pressed={checkoutForm.pickup_time === t}
                       className={`py-2 text-xs font-body border rounded-sm transition-all min-h-[40px] ${checkoutForm.pickup_time === t ? 'bg-[#C69C6D] border-[#C69C6D] text-[#0A0A0B] font-semibold' : 'border-[#E5E5E5]/20 text-[#E5E5E5]/60 hover:border-[#C69C6D]/50'}`}
                     >{t}</button>
                   ))}
                 </div>
               </div>
               <div>
-                <label className="block text-xs text-[#E5E5E5]/50 font-body tracking-widest uppercase mb-2">Note</label>
+                <label htmlFor="checkout-notes" className="block text-xs text-[#E5E5E5]/70 font-body tracking-widest uppercase mb-2">Note</label>
                 <textarea
+                  id="checkout-notes"
+                  name="notes"
                   placeholder="Allergie o richieste speciali..."
                   value={checkoutForm.notes}
                   onChange={e => setCheckoutForm(p => ({ ...p, notes: e.target.value }))}

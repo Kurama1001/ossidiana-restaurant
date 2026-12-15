@@ -22,9 +22,9 @@ export default function OrariList({ className = '' }) {
       <ul className="flex-1 font-body text-sm space-y-3">
         {ORARI_SETTIMANA.map(({ giorno, fasce }) => (
           <li key={giorno} className="flex items-start justify-between gap-3 sm:gap-4">
-            <span className={`shrink-0 whitespace-nowrap ${giorno === 'Domenica sera' ? 'text-[#E5E5E5]/50 pl-3' : 'text-[#E5E5E5]/70'}`}>{giorno}</span>
+            <span className={`shrink-0 whitespace-nowrap ${giorno === 'Domenica sera' ? 'text-[#E5E5E5]/65 pl-3' : 'text-[#E5E5E5]/70'}`}>{giorno}</span>
             {fasce.length === 0 ? (
-              <span className="shrink-0 text-[#E5E5E5]/40">Chiuso</span>
+              <span className="shrink-0 text-[#E5E5E5]/65">Chiuso</span>
             ) : (
               <span className="flex flex-col items-end text-[#E5E5E5]/70 text-right">
                 {fasce.map(f => <span key={f} className="whitespace-nowrap">{f}</span>)}

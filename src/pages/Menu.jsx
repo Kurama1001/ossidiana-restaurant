@@ -58,7 +58,7 @@ export default function Menu() {
           <p className="font-body text-[#C69C6D] tracking-[0.4em] uppercase text-xs mb-3">La nostra cucina</p>
           <h1 className="font-display text-6xl md:text-7xl text-white tracking-widest">{turno === 'pranzo' ? 'Menu Pranzo' : turno === 'cena' ? 'Menu Cena' : 'Menu'}</h1>
           <div className="w-16 h-px bg-[#C69C6D] mx-auto mt-5 mb-4" />
-          <p className="font-body text-[#E5E5E5]/50 text-sm max-w-lg mx-auto">
+          <p className="font-body text-[#E5E5E5]/70 text-sm max-w-lg mx-auto">
             Ingredienti selezionati, ricette contemporanee, tradizione romana.
           </p>
           <div className="mt-8 flex justify-center">
@@ -78,7 +78,7 @@ export default function Menu() {
             ))}
           </div>
         ) : Object.keys(grouped).length === 0 ? (
-          <p className="text-center text-[#E5E5E5]/30 font-body py-20">Nessun piatto disponibile.</p>
+          <p className="text-center text-[#E5E5E5]/65 font-body py-20">Nessun piatto disponibile.</p>
         ) : (
           Object.entries(grouped).map(([cat, catItems]) => (
             <div key={cat} className="mb-14">

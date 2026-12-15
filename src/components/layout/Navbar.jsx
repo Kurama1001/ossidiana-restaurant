@@ -47,6 +47,7 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Navigazione principale"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 outline-none border-b ${
         scrolled ? 'bg-[#0A0A0B]/95 backdrop-blur-md border-[#C69C6D]/20 py-3' : 'bg-transparent border-transparent py-5'
       }`}
@@ -107,7 +108,9 @@ export default function Navbar() {
         <button
           onClick={() => setOpen(o => !o)}
           className="md:hidden text-white p-2 min-w-[48px] min-h-[48px] flex items-center justify-center"
-          aria-label="Toggle menu"
+          aria-label={open ? 'Chiudi il menu di navigazione' : 'Apri il menu di navigazione'}
+          aria-expanded={open}
+          aria-controls="menu-mobile"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -115,7 +118,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-[#0A0A0B]/98 backdrop-blur-md border-t border-[#C69C6D]/20 px-5 py-6 flex flex-col gap-5">
+        <div id="menu-mobile" className="md:hidden bg-[#0A0A0B]/98 backdrop-blur-md border-t border-[#C69C6D]/20 px-5 py-6 flex flex-col gap-5">
           {navLinks.map(l => {
             const Icon = l.icon;
             return (

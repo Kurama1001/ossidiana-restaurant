@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import CompressedImage from '@/components/ui/CompressedImage';
 
 const DIETARY_CONFIG = {
@@ -19,13 +19,21 @@ export default function MenuItemCard({ item, onAddToCart }) {
   const tags = item.dietaryTags || item.tags || [];
   const imageUrl = item.imageUrl || item.image_url;
 
+  // La foto ingrandita si chiude anche con Esc
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e) => { if (e.key === 'Escape') setLightbox(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
+
   return (
     <>
     <div className="flex gap-4 py-5 border-b border-[#E5E5E5]/5 last:border-0 group">
       {/* Image */}
       <div className="shrink-0 w-24 h-24 md:w-28 md:h-28 rounded-sm overflow-hidden bg-[#161618] border border-[#C69C6D]/10">
         {imageUrl ? (
-          <button onClick={() => setLightbox(true)} className="w-full h-full block cursor-zoom-in">
+          <button onClick={() => setLightbox(true)} aria-label={`Ingrandisci la foto di ${item.name}`} className="w-full h-full block cursor-zoom-in">
             <CompressedImage
               src={imageUrl}
               alt={item.name}
@@ -50,7 +58,7 @@ export default function MenuItemCard({ item, onAddToCart }) {
         </div>
 
         {item.description && (
-          <p className="font-body text-[#E5E5E5]/50 text-sm leading-relaxed mb-2 line-clamp-2">{item.description}</p>
+          <p className="font-body text-[#E5E5E5]/70 text-sm leading-relaxed mb-2 line-clamp-2">{item.description}</p>
         )}
 
         <div className="flex flex-wrap gap-1.5 mt-2">
@@ -64,7 +72,7 @@ export default function MenuItemCard({ item, onAddToCart }) {
             );
           })}
           {item.allergens && (
-            <span className="text-xs font-body text-[#E5E5E5]/30 px-2 py-0.5 border border-[#E5E5E5]/10 rounded-full">
+            <span className="text-xs font-body text-[#E5E5E5]/65 px-2 py-0.5 border border-[#E5E5E5]/10 rounded-full">
               Allergeni: {item.allergens}
             </span>
           )}
@@ -74,6 +82,7 @@ export default function MenuItemCard({ item, onAddToCart }) {
       {onAddToCart && (
         <button
           onClick={() => onAddToCart(item)}
+          aria-label={`Aggiungi ${item.name} all'ordine`}
           className="shrink-0 self-center w-9 h-9 border border-[#C69C6D]/40 text-[#C69C6D] hover:bg-[#C69C6D] hover:text-[#0A0A0B] rounded-sm flex items-center justify-center transition-all text-lg font-bold"
         >
           +
@@ -83,7 +92,13 @@ export default function MenuItemCard({ item, onAddToCart }) {
 
     {/* Lightbox */}
     {lightbox && (
-      <div className="fixed inset-0 bg-black/90 z-[100] flex items-center justify-center p-4" onClick={() => setLightbox(false)}>
+      <div
+        className="fixed inset-0 bg-black/90 z-[100] flex items-center justify-center p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Foto: ${item.name}`}
+        onClick={() => setLightbox(false)}
+      >
         <img src={imageUrl} alt={item.name} className="max-w-full max-h-[90vh] object-contain rounded-sm shadow-2xl" />
       </div>
     )}

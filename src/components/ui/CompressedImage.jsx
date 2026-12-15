@@ -11,6 +11,7 @@ export default function CompressedImage({
   fetchPriority,
   onClick,
   style,
+  ...rest
 }) {
   if (!src) {
     return <div className={`bg-[#161618] ${className}`} style={style} />;
@@ -26,6 +27,7 @@ export default function CompressedImage({
       className={className}
       onClick={onClick}
       style={style}
+      {...rest}
     />
   );
 }

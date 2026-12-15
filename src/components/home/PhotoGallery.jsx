@@ -8,10 +8,24 @@ const focalClass = { top: 'object-top', center: 'object-center', bottom: 'object
 function GalleryMedia({ item, className, onClick }) {
   const focal = focalClass[item.focalPoint || 'center'];
   const alt = item.caption ? `${item.caption}, Ossidiana Restaurant` : 'Ossidiana Restaurant, Galleria';
+  // Apertura accessibile anche da tastiera
+  const openProps = onClick
+    ? {
+        role: 'button',
+        tabIndex: 0,
+        'aria-label': `Apri in grande: ${alt}`,
+        onKeyDown: (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onClick(e);
+          }
+        },
+      }
+    : {};
   if (item.type === 'video') {
     return (
-      <div className={`relative ${className}`} onClick={onClick}>
-        <video src={item.url} muted playsInline loop autoPlay className={`w-full h-full object-cover ${focal}`} />
+      <div className={`relative ${className}`} onClick={onClick} {...openProps}>
+        <video src={item.url} muted playsInline loop autoPlay aria-label={alt} className={`w-full h-full object-cover ${focal}`} />
         <div className="absolute inset-0 flex items-center justify-center">
           <Film size={28} className="text-white/60" />
         </div>
@@ -22,6 +36,7 @@ function GalleryMedia({ item, className, onClick }) {
     <CompressedImage src={item.url} alt={alt} maxDim={1280}
       className={`w-full h-full object-cover ${focal} ${className}`}
       onClick={onClick}
+      {...openProps}
     />
   );
 }
@@ -54,15 +69,21 @@ function Carousel({ items, onOpen }) {
           </div>
         ))}
       </div>
-      <button onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors">
+      <button onClick={prev} aria-label="Foto precedente" className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors">
         <ChevronLeft size={20} />
       </button>
-      <button onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors">
+      <button onClick={next} aria-label="Foto successiva" className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors">
         <ChevronRight size={20} />
       </button>
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
         {items.map((_, i) => (
-          <button key={i} onClick={() => setCurrent(i)} className={`w-1.5 h-1.5 rounded-full transition-all ${i === current ? 'bg-[#C69C6D] w-4' : 'bg-white/40'}`} />
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            aria-label={`Vai alla foto ${i + 1} di ${items.length}`}
+            aria-current={i === current}
+            className={`w-1.5 h-1.5 rounded-full transition-all ${i === current ? 'bg-[#C69C6D] w-4' : 'bg-white/40'}`}
+          />
         ))}
       </div>
     </div>
@@ -86,6 +107,18 @@ export default function PhotoGallery() {
   const nextItem = () => setLightboxIndex(i => (i + 1) % items.length);
 
   const lightbox = lightboxIndex !== null ? items[lightboxIndex] : null;
+
+  // Chiusura e navigazione da tastiera nella visualizzazione ingrandita
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextItem();
+      if (e.key === 'ArrowLeft') prevItem();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxIndex, items.length]);
 
   if (!items.length) return null;
 
@@ -135,17 +168,23 @@ export default function PhotoGallery() {
 
       {/* Lightbox */}
       {lightbox && (
-        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onClick={closeLightbox}>
+        <div
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Galleria fotografica"
+          onClick={closeLightbox}
+        >
           {/* Close */}
-          <button className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors z-10" onClick={closeLightbox}>
+          <button className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors z-10 p-2" aria-label="Chiudi la galleria" onClick={closeLightbox}>
             <X size={28} />
           </button>
           {/* Prev */}
-          <button className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white rounded-full p-3 transition-colors z-10" onClick={e => { e.stopPropagation(); prevItem(); }}>
+          <button className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white rounded-full p-3 transition-colors z-10" aria-label="Foto precedente" onClick={e => { e.stopPropagation(); prevItem(); }}>
             <ChevronLeft size={24} />
           </button>
           {/* Next */}
-          <button className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white rounded-full p-3 transition-colors z-10" onClick={e => { e.stopPropagation(); nextItem(); }}>
+          <button className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white rounded-full p-3 transition-colors z-10" aria-label="Foto successiva" onClick={e => { e.stopPropagation(); nextItem(); }}>
             <ChevronRight size={24} />
           </button>
           {/* Media */}

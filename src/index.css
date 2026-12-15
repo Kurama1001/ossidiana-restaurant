@@ -90,4 +90,10 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Navigazione da tastiera sempre visibile */
+  :focus-visible {
+    outline: 2px solid #c69c6d;
+    outline-offset: 2px;
+  }
 }

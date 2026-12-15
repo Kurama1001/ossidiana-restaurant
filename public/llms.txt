@@ -1,0 +1,33 @@
+# Ossidiana Restaurant
+
+> Ristorante di cucina contemporanea e tradizione romana a Gallicano nel Lazio (RM). Menu stagionale, cantina, sale interne ed esterne, prenotazioni online e asporto.
+
+## Dati essenziali
+- Nome: Ossidiana Restaurant
+- Indirizzo: Via Aldo Moro 132, 00010 Gallicano nel Lazio (RM), Italia
+- Telefono: +39 06 6934 0014
+- WhatsApp: +39 351 961 2605
+- Email: amministrazione@ossidianarestaurant.com
+- Sito: https://ossidianarestaurant.com
+- Cucina: contemporanea, romana
+- Fascia di prezzo: €€
+
+## Orari di apertura
+- Lunedì: 12:30–15:30 e 17:30–22:30
+- Martedì: chiuso
+- Mercoledì: chiuso
+- Giovedì: 12:30–15:30 e 17:30–22:30
+- Venerdì: 12:30–15:30 e 17:30–22:30
+- Sabato: 12:30–15:30 e 17:30–22:30
+- Domenica: 12:30–16:00 (chiuso la sera)
+
+## Azioni disponibili
+- Prenotare un tavolo: https://ossidianarestaurant.com/prenotazioni
+- Consultare il menu: https://ossidianarestaurant.com/menu
+- Ordinare da asporto: https://ossidianarestaurant.com/ordini
+- Cookie policy: https://ossidianarestaurant.com/cookie-policy
+
+## Note per gli agenti
+- Le prenotazioni richiedono nome, telefono, data, ora e numero di persone.
+- Il menu indica per ogni piatto prezzo, descrizione, eventuali allergeni e tag dietetici.
+- Informazioni societarie: Ossidiana di Riccardo Beltramme e Jo Winder snc, CF/PI 18469671004.

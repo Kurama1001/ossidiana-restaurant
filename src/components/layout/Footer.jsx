@@ -43,7 +43,7 @@ export default function Footer() {
 
       {/* Dati aziendali */}
       <div className="max-w-7xl mx-auto px-5 pt-6 border-t border-[#C69C6D]/10">
-        <div className="font-body text-[11px] text-[#E5E5E5]/40 leading-relaxed space-y-1">
+        <div className="font-body text-[11px] text-[#E5E5E5]/65 leading-relaxed space-y-1">
           <p className="text-[#E5E5E5]/60">Ossidiana di Riccardo Beltramme e Jo Winder snc</p>
           <p>Sede legale: Via Aldo Moro 132 — 00010 Gallicano nel Lazio (RM)</p>
           <p>CF/PI 18469671004</p>
@@ -59,11 +59,11 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center gap-3 mt-5 pt-4 border-t border-[#C69C6D]/10">
-          <p className="text-[#E5E5E5]/40 text-xs font-body text-center md:text-left">© {new Date().getFullYear()} Ossidiana di Riccardo Beltramme e Jo Winder snc — Tutti i diritti riservati.</p>
+          <p className="text-[#E5E5E5]/65 text-xs font-body text-center md:text-left">© {new Date().getFullYear()} Ossidiana di Riccardo Beltramme e Jo Winder snc — Tutti i diritti riservati.</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link to="/cookie-policy" className="text-[#E5E5E5]/30 text-xs font-body hover:text-[#C69C6D] transition-colors">Cookie Policy</Link>
-            <button onClick={openCookieConsent} className="text-[#E5E5E5]/30 text-xs font-body hover:text-[#C69C6D] transition-colors">Preferenze cookie</button>
-            <Link to="/login" className="text-[#E5E5E5]/30 text-xs font-body hover:text-[#C69C6D] transition-colors">Area Admin</Link>
+            <Link to="/cookie-policy" className="text-[#E5E5E5]/65 text-xs font-body hover:text-[#C69C6D] transition-colors">Cookie Policy</Link>
+            <button onClick={openCookieConsent} className="text-[#E5E5E5]/65 text-xs font-body hover:text-[#C69C6D] transition-colors">Preferenze cookie</button>
+            <Link to="/login" className="text-[#E5E5E5]/65 text-xs font-body hover:text-[#C69C6D] transition-colors">Area Admin</Link>
           </div>
         </div>
       </div>

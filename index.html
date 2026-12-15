@@ -36,6 +36,7 @@
 
     <link rel="icon" type="image/svg+xml" href="https://media.base44.com/images/public/6a047f37242becec83398e6f/6050e891a_PittogrammaOssidiana.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0B" />
     <link rel="manifest" href="/manifest.json" />
     <title>Ossidiana Restaurant | Cucina contemporanea a Gallicano nel Lazio</title>
     <meta name="description" content="Ossidiana Restaurant: cucina contemporanea e tradizione romana a Gallicano nel Lazio (RM). Scopri il menu, prenota un tavolo o ordina da asporto." />
@@ -82,7 +83,47 @@
         "sameAs": [
           "https://www.instagram.com/ossidiana.ristorante/",
           "https://www.facebook.com/profile.php?id=61564406886866"
-        ]
+        ],
+        "hasMenu": "https://ossidianarestaurant.com/menu",
+        "acceptsReservations": "https://ossidianarestaurant.com/prenotazioni",
+        "currenciesAccepted": "EUR",
+        "paymentAccepted": "Contanti, Carte di credito, Bancomat",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Thursday", "Friday", "Saturday"],
+            "opens": "12:30",
+            "closes": "15:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Thursday", "Friday", "Saturday"],
+            "opens": "17:30",
+            "closes": "22:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "12:30",
+            "closes": "16:00"
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://ossidianarestaurant.com/prenotazioni",
+            "inLanguage": "it-IT",
+            "actionPlatform": [
+              "https://schema.org/DesktopWebPlatform",
+              "https://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": {
+            "@type": "FoodEstablishmentReservation",
+            "name": "Prenotazione tavolo Ossidiana"
+          }
+        }
       }
     </script>
   </head>
