@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Cookie, SlidersHorizontal } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { DEFAULT_PREFERENCES, getSavedConsent, saveConsent, pushConsentUpdate, OPEN_CONSENT_EVENT } from '@/lib/cookieConsent';
+import { isNativeApp } from '@/lib/nativeApp';
 
 const CATEGORIES = [
   {
@@ -61,7 +62,13 @@ export default function CookieConsentBanner() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[9999] p-3 sm:p-5" role="dialog" aria-modal="false" aria-label="Informativa sui cookie">
+    <div
+      className="fixed inset-x-0 bottom-0 z-[9999] p-3 sm:p-5"
+      role="dialog"
+      aria-modal="false"
+      aria-label="Informativa sui cookie"
+      style={isNativeApp() ? { paddingBottom: 'max(12px, env(safe-area-inset-bottom))' } : undefined}
+    >
       <div className="max-w-4xl mx-auto bg-[#161618] border border-[#C69C6D]/40 rounded-sm shadow-2xl p-4 sm:p-6 max-h-[85vh] overflow-y-auto">
         <div className="flex items-start gap-3">
           <Cookie size={20} className="text-[#C69C6D] shrink-0 mt-0.5" />

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, User, ChefHat, UtensilsCrossed } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { isNativeApp } from '@/lib/nativeApp';
 
 const PUBLIC_LINKS = [
   { href: '/', label: 'Home' },
@@ -48,6 +49,7 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Navigazione principale"
+      style={isNativeApp() ? { paddingTop: 'env(safe-area-inset-top)' } : undefined}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 outline-none border-b ${
         scrolled ? 'bg-[#0A0A0B]/95 backdrop-blur-md border-[#C69C6D]/20 py-3' : 'bg-transparent border-transparent py-5'
       }`}

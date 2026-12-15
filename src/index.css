@@ -97,3 +97,29 @@
     outline-offset: 2px;
   }
 }
+
+/* Solo nell'app nativa (classe aggiunta da initNativeApp): il web resta invariato */
+html.native-app,
+html.native-app body {
+  overscroll-behavior: none;
+}
+
+html.native-app button,
+html.native-app a,
+html.native-app [role='button'] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Il testo dei contenuti resta selezionabile */
+html.native-app p,
+html.native-app li,
+html.native-app h1,
+html.native-app h2,
+html.native-app h3,
+html.native-app input,
+html.native-app textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
