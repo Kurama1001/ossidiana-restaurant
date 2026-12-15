@@ -3,7 +3,6 @@ import { base44 } from '@/api/base44Client';
 import { Trash2, Upload, Loader2, Eye, EyeOff, Image, Film, Star } from 'lucide-react';
 import { compressImage } from '@/utils/imageCompress';
 import CompressedImage from '@/components/ui/CompressedImage';
-import GooglePhotosImport from '@/components/admin/gallery/GooglePhotosImport';
 
 const FOCAL_OPTIONS = [
   { value: 'top', label: 'Alto' },
@@ -87,14 +86,11 @@ export default function AdminGallery() {
     <div>
       <div className="flex flex-wrap gap-3 items-center justify-between mb-2">
         <h2 className="font-display text-2xl text-white tracking-widest">Galleria Home</h2>
-        <div className="flex flex-wrap items-start gap-3">
-        <GooglePhotosImport onImported={load} />
         <label className={`flex items-center gap-2 px-5 py-2.5 text-sm font-body border rounded-sm cursor-pointer transition-all ${uploading ? 'opacity-50 pointer-events-none border-[#E5E5E5]/15 text-[#E5E5E5]/40' : 'border-[#C69C6D] text-[#C69C6D] hover:bg-[#C69C6D] hover:text-[#0A0A0B]'}`}>
           {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
           {uploading ? 'Caricamento...' : 'Carica foto/video'}
           <input type="file" multiple accept="image/png,image/jpeg,image/jpg,image/webp,video/mp4,video/mov,video/webm" className="hidden" onChange={handleUpload} />
         </label>
-        </div>
       </div>
 
       <p className="text-xs font-body text-[#E5E5E5]/30 mb-1">
