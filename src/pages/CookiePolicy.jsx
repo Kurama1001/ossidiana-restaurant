@@ -121,9 +121,12 @@ export default function CookiePolicy() {
             del browser.
           </p>
           <p>
-            La scelta espressa nel banner mostrato alla prima visita viene memorizzata sul dispositivo e può essere
-            modificata in qualsiasi momento cliccando su <strong className="text-[#E5E5E5]">“Preferenze cookie”</strong> in
-            fondo a ogni pagina del sito.
+            Il banner mostrato alla prima visita permette di accettare tutti i cookie, rifiutarli tutti oppure scegliere
+            singolarmente le categorie (tecnici, analitici, di marketing). La scelta viene memorizzata sul dispositivo e
+            può essere modificata in qualsiasi momento cliccando su{' '}
+            <strong className="text-[#E5E5E5]">“Preferenze cookie”</strong> in fondo a ogni pagina del sito. Allo stato
+            attuale il sito non installa cookie analitici né di marketing: qualora venissero introdotti, saranno attivati
+            solo previo consenso.
           </p>
         </Sezione>
 
