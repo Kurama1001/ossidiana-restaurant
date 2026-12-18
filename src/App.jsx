@@ -30,6 +30,7 @@ const Cucina = lazy(() => import('@/pages/Cucina'));
 const Bar = lazy(() => import('@/pages/Bar'));
 const Cassa = lazy(() => import('@/pages/Cassa'));
 const StoricoComande = lazy(() => import('@/pages/StoricoComande'));
+const MieiTurni = lazy(() => import('@/pages/MieiTurni'));
 
 const PageFallback = () => (
   <div className="min-h-screen bg-[#0A0A0B] flex items-center justify-center">
@@ -73,6 +74,11 @@ const AuthenticatedApp = () => {
           <Route path="/admin" element={<Admin />} />
           <Route path="/cassa" element={<Cassa />} />
           <Route path="/storico-comande" element={<StoricoComande />} />
+        </Route>
+
+        {/* Turni personali dello staff (cameriere, cucina o admin) */}
+        <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} allowedRoles={['cameriere', 'cucina', 'admin']} />}>
+          <Route path="/turni" element={<MieiTurni />} />
         </Route>
 
         {/* Solo cucina (o admin) */}

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, User, ChefHat, UtensilsCrossed } from 'lucide-react';
+import { Menu, X, User, ChefHat, UtensilsCrossed, CalendarDays } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { isNativeApp } from '@/lib/nativeApp';
 
@@ -13,9 +13,11 @@ const PUBLIC_LINKS = [
 const STAFF_LINKS = {
   cameriere: [
     { href: '/sala', label: 'Comande', icon: UtensilsCrossed },
+    { href: '/turni', label: 'Turni', icon: CalendarDays },
   ],
   cucina: [
     { href: '/cucina', label: 'Cucina', icon: ChefHat },
+    { href: '/turni', label: 'Turni', icon: CalendarDays },
   ],
 };
 
