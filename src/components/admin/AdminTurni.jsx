@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
-import { ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RefreshCw, FileSpreadsheet, FileText } from 'lucide-react';
 import TurniDayPanel from './turni/TurniDayPanel';
+import { exportTurniExcel, exportTurniPdf } from '@/utils/turniExport';
 
 const GIORNI = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
 
@@ -54,6 +55,8 @@ export default function AdminTurni() {
   const turniPerGiorno = (iso) => turni.filter(t => t.data === iso);
   const meseLabel = meseRif.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
   const isOggi = toIsoDay(new Date());
+  const chiaveMese = `${meseRif.getFullYear()}-${String(meseRif.getMonth() + 1).padStart(2, '0')}`;
+  const turniDelMese = turni.filter(t => String(t.data || '').startsWith(chiaveMese));
 
   return (
     <div>
@@ -77,6 +80,16 @@ export default function AdminTurni() {
           </button>
           <button onClick={load} className="p-2.5 border border-[#E5E5E5]/15 text-[#E5E5E5]/40 hover:border-[#C69C6D]/40 hover:text-[#C69C6D] rounded-sm transition-all">
             <RefreshCw size={15} />
+          </button>
+          <button onClick={() => exportTurniExcel(turniDelMese, meseLabel)} disabled={turniDelMese.length === 0}
+            title="Esporta i turni del mese in Excel"
+            className="flex items-center gap-1.5 px-3 py-2.5 border border-[#E5E5E5]/15 text-[#E5E5E5]/50 hover:border-[#C69C6D]/40 hover:text-[#C69C6D] rounded-sm transition-all font-body text-xs uppercase tracking-widest disabled:opacity-30 disabled:hover:border-[#E5E5E5]/15 disabled:hover:text-[#E5E5E5]/50">
+            <FileSpreadsheet size={15} /> Excel
+          </button>
+          <button onClick={() => exportTurniPdf(turniDelMese, meseLabel)} disabled={turniDelMese.length === 0}
+            title="Esporta i turni del mese in PDF"
+            className="flex items-center gap-1.5 px-3 py-2.5 border border-[#E5E5E5]/15 text-[#E5E5E5]/50 hover:border-[#C69C6D]/40 hover:text-[#C69C6D] rounded-sm transition-all font-body text-xs uppercase tracking-widest disabled:opacity-30 disabled:hover:border-[#E5E5E5]/15 disabled:hover:text-[#E5E5E5]/50">
+            <FileText size={15} /> PDF
           </button>
         </div>
       </div>

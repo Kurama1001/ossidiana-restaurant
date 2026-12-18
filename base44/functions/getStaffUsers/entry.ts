@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
-const STAFF_ROLES = ['cameriere', 'cucina'];
+const STAFF_ROLES = ['admin', 'cameriere', 'cucina'];
 
 export default async function (req) {
   try {

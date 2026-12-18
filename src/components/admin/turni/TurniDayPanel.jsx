@@ -12,7 +12,7 @@ export default function TurniDayPanel({ data, turni, utenti, onChanged }) {
   const [note, setNote] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const staffTurni = utenti.filter(u => ['cameriere', 'cucina'].includes(u.role));
+  const staffTurni = utenti.filter(u => ['admin', 'cameriere', 'cucina'].includes(u.role));
   const pranzo = turni.filter(t => t.turno === 'pranzo');
   const cena = turni.filter(t => t.turno === 'cena');
 
@@ -131,7 +131,7 @@ export default function TurniDayPanel({ data, turni, utenti, onChanged }) {
       </div>
 
       {staffTurni.length === 0 && (
-        <p className="font-body text-xs text-[#E5E5E5]/40 mb-4">Nessun cameriere o cucina trovato: invita lo staff dalla sezione "Utenti".</p>
+        <p className="font-body text-xs text-[#E5E5E5]/40 mb-4">Nessun admin, cameriere o cucina trovato: invita lo staff dalla sezione "Utenti".</p>
       )}
 
       {/* Liste pranzo / cena */}
