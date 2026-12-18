@@ -23,12 +23,18 @@ export default function AdminTurni() {
   const load = async () => {
     setLoading(true);
     try {
-      const [t, u] = await Promise.all([
+      const [t, staffRes] = await Promise.all([
         base44.entities.Turno.list('-created_date', 500),
-        base44.entities.User.list().catch(() => []),
+        base44.functions.invoke('getStaffUsers', {}).catch(() => null),
       ]);
       setTurni(t);
-      setUtenti(u);
+      const staff = staffRes?.data?.staff;
+      if (Array.isArray(staff)) {
+        setUtenti(staff);
+      } else {
+        const u = await base44.entities.User.list().catch(() => []);
+        setUtenti(Array.isArray(u) ? u : []);
+      }
     } finally {
       setLoading(false);
     }
